@@ -8,7 +8,9 @@
 }
 
 body {
-    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -17,7 +19,12 @@ body {
     color: #fff;
 }
 
-/* الشريط الإعلاني */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
 .promo-banner {
     width: 100%;
     background: rgba(255, 255, 255, 0.2);
@@ -28,16 +35,18 @@ body {
     font-size: 1.2rem;
     box-shadow: 0 2px 15px rgba(0,0,0,0.1);
     animation: pulseGlow 2s infinite alternate;
+    position: relative;
+    z-index: 100;
 }
 
-/* الإشعارات المتحركة الجانبية */
+/* تعديل حاوية الإشعارات عشان ما تغطي على الأزرار */
 .floating-notifications {
     position: fixed;
     right: 20px;
     top: -100px;
     width: 250px;
-    z-index: 1000;
-    animation: moveDown 15s linear infinite;
+    z-index: 10;
+    pointer-events: none; /* يمنع الإشعارات من حجب الضغطات */
 }
 
 .notification-item {
@@ -49,9 +58,11 @@ body {
     border-radius: 10px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
     text-align: center;
+    color: #fff;
+    font-weight: bold;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
 }
 
-/* الحاوية الزجاجية الرئيسية */
 .glass-container {
     background: rgba(255, 255, 255, 0.15);
     backdrop-filter: blur(20px);
@@ -63,6 +74,8 @@ body {
     max-width: 1200px;
     margin: 40px auto;
     padding: 30px;
+    position: relative;
+    z-index: 50; /* رفع مستوى الحاوية عشان الأزرار تشتغل */
 }
 
 header {
@@ -72,6 +85,7 @@ header {
 
 .glow-text {
     font-size: 3rem;
+    color: #fff;
     text-shadow: 0 0 10px rgba(255,255,255,0.8), 0 0 20px rgba(255,255,255,0.6);
     margin-bottom: 20px;
 }
@@ -83,20 +97,26 @@ header {
     gap: 15px;
 }
 
+/* تحديث قوة الأزرار لتكون قابلة للضغط وتتحرك */
 .glass-nav a, .glass-btn {
     text-decoration: none;
     color: #fff;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.15);
     padding: 10px 20px;
     border-radius: 30px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     transition: all 0.3s ease;
+    font-weight: bold;
+    cursor: pointer;
+    position: relative;
+    z-index: 100;
+    display: inline-block;
 }
 
 .glass-nav a:hover, .glass-btn:hover {
-    background: rgba(255, 255, 255, 0.3);
-    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
-    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+    transform: translateY(-5px) scale(1.05); /* حركة أقوى عند التأشير */
 }
 
 .content-area {
@@ -109,12 +129,91 @@ header {
     justify-content: center;
     gap: 15px;
     flex-wrap: wrap;
+    position: relative;
+    z-index: 100;
 }
 
-/* Animations */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+    padding: 20px;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    color: #fff;
+}
+
+.glass-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.glass-card h3 {
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.glass-card .price {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 20px;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+}
+
+.glass-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.glass-card:hover img {
+    transform: scale(1.05);
+}
+
+.glass-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    padding: 15px;
+    color: #fff;
+    font-size: 1.1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.glass-input::placeholder {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.glass-input:focus {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: #fff;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
 @keyframes pulseGlow {
     from { box-shadow: 0 0 5px #fff; }
-    to { box-shadow: 0 0 20px #fff, 0 0 30px #00f2fe; }
+    to { box-shadow: 0 0 20px #fff, 0 0 30px rgba(255, 255, 255, 0.5); }
 }
 
 @keyframes moveDown {
